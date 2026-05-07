@@ -1,0 +1,110 @@
+============================================================
+  DecisionLens — How To Run
+  Bank Branch Efficiency BI Platform
+============================================================
+
+PREREQUISITES
+-------------
+- Python 3.9 or higher  (check: python --version)
+- pip                   (check: pip --version)
+- Git                   (only needed if cloning)
+
+------------------------------------------------------------
+STEP 1 — Get the project
+------------------------------------------------------------
+
+Option A: Clone from GitHub
+  git clone https://github.com/hemchudesh12/DecisionLens.git
+  cd DecisionLens
+
+Option B: Already have the folder?
+  Just open a terminal and navigate to the project folder:
+  cd "d:\sem 6\BI\DecisionLens"
+
+------------------------------------------------------------
+STEP 2 — Install dependencies
+------------------------------------------------------------
+
+  pip install -r requirements.txt
+
+  Packages installed:
+    - streamlit   (dashboard framework)
+    - pandas      (data handling)
+    - numpy       (numerical computing)
+    - plotly      (interactive charts)
+    - scipy       (scientific utilities)
+    - pulp        (Linear Programming / DEA solver)
+    - matplotlib  (extra plotting)
+    - seaborn     (statistical visualizations)
+
+------------------------------------------------------------
+STEP 3 — Generate DEA results (FIRST TIME ONLY)
+------------------------------------------------------------
+
+  python dea_model.py
+
+  This runs the CCR Linear Programming model on the raw
+  dataset (bank_dea_dataset.csv) and produces dea_results.csv.
+  Skip this step if dea_results.csv already exists.
+
+------------------------------------------------------------
+STEP 4 — Launch the dashboard
+------------------------------------------------------------
+
+  streamlit run app.py
+
+  The dashboard will automatically open in your browser at:
+    http://localhost:8501
+
+  To stop the server, press Ctrl + C in the terminal.
+
+------------------------------------------------------------
+QUICK START (copy-paste all steps at once)
+------------------------------------------------------------
+
+  pip install -r requirements.txt
+  python dea_model.py
+  streamlit run app.py
+
+------------------------------------------------------------
+DASHBOARD TABS
+------------------------------------------------------------
+
+  Tab 1 — Overview           : Network-wide KPIs & leaderboard
+  Tab 2 — Branch Analysis    : Deep-dive into individual branches
+  Tab 3 — Geographic Map     : Color-coded US map of all branches
+  Tab 4 — Data Explorer      : Filterable raw data grid
+  Tab 5 — What-If Simulator  : Adjust inputs and predict new scores
+  Tab 6 — Scenario Comparison: Compare saved what-if scenarios
+
+------------------------------------------------------------
+TROUBLESHOOTING
+------------------------------------------------------------
+
+  Problem : 'streamlit' is not recognized
+  Fix     : pip install streamlit
+
+  Problem : ModuleNotFoundError for any package
+  Fix     : pip install -r requirements.txt
+
+  Problem : Port 8501 already in use
+  Fix     : streamlit run app.py --server.port 8502
+
+  Problem : dea_results.csv not found
+  Fix     : Run  python dea_model.py  first
+
+------------------------------------------------------------
+PROJECT FILES
+------------------------------------------------------------
+
+  app.py               — Main Streamlit dashboard (entry point)
+  dea_model.py         — DEA CCR LP engine (run once to build results)
+  visualization.py     — Plotly chart & map generation
+  simulation.py        — What-If simulator & slack analysis
+  intelligence.py      — AI business intelligence layer
+  data_preprocessing.py— Data cleaning & normalization
+  bank_dea_dataset.csv — Raw branch performance data
+  dea_results.csv      — Pre-computed DEA efficiency scores
+  requirements.txt     — Python dependencies
+
+============================================================
